@@ -1076,6 +1076,9 @@
                 <a href="https://wa.me/584120444230?text=Hola%2C%20deseo%20informaci%C3%B3n%20para%20postularme%20al%20Programa%20de%20Aliados%20Comerciales%20de%20TALOX%20Technology." data-wa-trigger="true" data-wa-type="allies" target="_blank" rel="noopener" class="btn-allies-wa">
                     <i class="fa-brands fa-whatsapp"></i> Postularse al Programa de Aliados Comerciales
                 </a>
+                <!-- BOTÓN CORREO CORPORATIVO TALOX --><a href="#contacto-correo-talox" data-talox-mail-trigger="allies" style="display:inline-flex;align-items:center;gap:10px;margin-left:10px;margin-top:10px;padding:15px 24px;border-radius:12px;border:1.5px solid rgba(56,189,248,0.65);background:rgba(13,91,217,0.22);color:#ffffff;font-weight:800;font-size:0.95rem;text-decoration:none;transition:all 0.2s;">
+                    <i class="fa-solid fa-envelope" style="color:#38bdf8;"></i> Enviar Solicitud por Correo
+                </a>
             </div>
         </div>
     </section>
@@ -1109,6 +1112,11 @@
                         <li>
                             <a href="https://wa.me/584120444230?text=Hola%2C%20deseo%20informaci%C3%B3n%20para%20postularme%20al%20Programa%20de%20Aliados%20Comerciales%20de%20TALOX%20Technology." data-wa-trigger="true" data-wa-type="allies" target="_blank" rel="noopener">
                                 <i class="fa-solid fa-briefcase" style="color:#38bdf8;margin-right:6px;"></i> Programa de Aliados Comerciales
+                            </a>
+                        </li>
+                        <!-- LINK FOOTER CORREO TALOX --><li>
+                            <a href="#contacto-correo-talox" data-talox-mail-trigger="general">
+                                <i class="fa-solid fa-envelope" style="color:#38bdf8;margin-right:6px;"></i> Correo Corporativo (talostecno@gmail.com)
                             </a>
                         </li>
                     </ul>
@@ -1251,5 +1259,96 @@
             });
         })();
     </script>
+
+    <!-- MODAL SELECTOR DE PROVEEDOR DE CORREO (taloxWebMailModal) -->
+    <div id="taloxWebMailModal" style="display:none;position:fixed;inset:0;z-index:99999;background:rgba(10,17,40,0.75);backdrop-filter:blur(4px);align-items:center;justify-content:center;padding:16px;font-family:'Segoe UI',system-ui,sans-serif;">
+        <div style="background:#ffffff;border-radius:16px;max-width:460px;width:100%;overflow:hidden;box-shadow:0 24px 50px rgba(10,17,40,0.32);border:1px solid #e2e8f0;">
+            <div style="background:#0a192f;padding:16px 20px;border-bottom:3px solid #0d5bd9;display:flex;align-items:center;justify-content:space-between;">
+                <div>
+                    <div style="font-size:10px;font-weight:800;letter-spacing:1.4px;color:#0d5bd9;text-transform:uppercase;">TALOX TECHNOLOGY, C.A. · CONTACTO CORPORATIVO</div>
+                    <div style="font-size:14px;font-weight:900;color:#ffffff;text-transform:uppercase;margin-top:2px;">Seleccione cómo enviar su correo</div>
+                </div>
+                <button type="button" id="taloxWebMailModal_close" style="background:transparent;border:none;color:#cbd5e1;font-size:22px;line-height:1;cursor:pointer;padding:2px 6px;" aria-label="Cerrar">&times;</button>
+            </div>
+            <div style="padding:20px;">
+                <p style="font-size:12px;color:#475569;line-height:1.5;margin:0 0 14px 0;">
+                    Envíe su solicitud directamente a <strong>talostecno@gmail.com</strong> usando la opción que prefiera:
+                </p>
+                <div style="font-size:10.5px;font-weight:800;color:#64748b;text-transform:uppercase;letter-spacing:0.8px;margin-bottom:8px;">Seleccione su proveedor de correo (editable):</div>
+                <div style="display:flex;flex-direction:column;gap:8px;">
+                    <a id="taloxWebMailModal_gmail" href="#" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-radius:10px;border:1px solid #e2e8f0;text-decoration:none;color:#1e293b;font-size:12.5px;font-weight:700;background:#ffffff;">
+                        <span><i class="fa-brands fa-google" style="color:#dc2626;width:18px;text-align:center;margin-right:8px;"></i> Abrir en Gmail Web</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square" style="color:#94a3b8;font-size:11px;"></i>
+                    </a>
+                    <a id="taloxWebMailModal_outlook" href="#" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-radius:10px;border:1px solid #e2e8f0;text-decoration:none;color:#1e293b;font-size:12.5px;font-weight:700;background:#ffffff;">
+                        <span><i class="fa-brands fa-microsoft" style="color:#2563eb;width:18px;text-align:center;margin-right:8px;"></i> Abrir en Outlook / Hotmail Web</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square" style="color:#94a3b8;font-size:11px;"></i>
+                    </a>
+                    <a id="taloxWebMailModal_yahoo" href="#" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-radius:10px;border:1px solid #e2e8f0;text-decoration:none;color:#1e293b;font-size:12.5px;font-weight:700;background:#ffffff;">
+                        <span><i class="fa-brands fa-yahoo" style="color:#7e22ce;width:18px;text-align:center;margin-right:8px;"></i> Abrir en Yahoo Mail Web</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square" style="color:#94a3b8;font-size:11px;"></i>
+                    </a>
+                    <a id="taloxWebMailModal_mailto" href="#" style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-radius:10px;border:1px solid #e2e8f0;text-decoration:none;color:#1e293b;font-size:12.5px;font-weight:700;background:#ffffff;">
+                        <span><i class="fa-solid fa-envelope" style="color:#334155;width:18px;text-align:center;margin-right:8px;"></i> App de Correo del Dispositivo</span>
+                        <i class="fa-solid fa-up-right-from-square" style="color:#94a3b8;font-size:11px;"></i>
+                    </a>
+                </div>
+                <div id="taloxWebMailModal_fb" style="display:none;margin-top:12px;padding:10px 12px;border-radius:8px;font-size:12px;font-weight:700;border:1px solid #cbd5e1;"></div>
+            </div>
+        </div>
+    </div>
+
+<script>
+(function() {
+  const modal = document.getElementById('taloxWebMailModal');
+  const DESTINO = 'talostecno@gmail.com';
+  if (!modal) return;
+
+  function abrirModalTalox(tipo) {
+    const now = new Date();
+    const ref = 'TALOX-' + now.getFullYear() + String(now.getMonth()+1).padStart(2,'0') + String(now.getDate()).padStart(2,'0');
+    const esAliado = (tipo === 'allies');
+    const subject = esAliado
+      ? '[TALOX Technology] Postulación Programa de Aliados Comerciales (' + ref + ')'
+      : '[TALOX Technology] Solicitud de Información Corporativa (' + ref + ')';
+    const body = [
+      '====================================================',
+      'TALOX TECHNOLOGY, C.A. · ECOSISTEMA ERP',
+      (esAliado ? 'TALOX PARTNER NETWORK' : 'CONTACTO CORPORATIVO') + ' | Ref: ' + ref,
+      '====================================================',
+      '',
+      'Estimado Comité Directivo de TALOX Technology,',
+      '',
+      '• Nombre Completo: ',
+      '• Organización / Empresa: ',
+      '• País / Ciudad: ',
+      '• Teléfono / WhatsApp: ',
+      '• Plataforma de Interés (SIPA Flight Ops / SIPA MRO / TRAZA Finanzas): ',
+      '',
+      'Mensaje Ejecutivo:',
+      (esAliado ? 'Deseo postularme al Programa de Aliados Comerciales de TALOX Technology.' : 'Solicito información comercial y demostración de sus soluciones ERP.'),
+      '',
+      'Atentamente,'
+    ].join('\n');
+
+    const su = encodeURIComponent(subject);
+    const bo = encodeURIComponent(body);
+    document.getElementById('taloxWebMailModal_gmail').href = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(DESTINO) + '&su=' + su + '&body=' + bo;
+    document.getElementById('taloxWebMailModal_outlook').href = 'https://outlook.live.com/mail/0/deeplink/compose?to=' + encodeURIComponent(DESTINO) + '&subject=' + su + '&body=' + bo;
+    document.getElementById('taloxWebMailModal_yahoo').href = 'https://compose.mail.yahoo.com/?to=' + encodeURIComponent(DESTINO) + '&subject=' + su + '&body=' + bo;
+    document.getElementById('taloxWebMailModal_mailto').href = 'mailto:' + DESTINO + '?subject=' + su + '&body=' + bo;
+    modal.style.display = 'flex';
+  }
+
+  document.getElementById('taloxWebMailModal_close').addEventListener('click', function() { modal.style.display = 'none'; });
+  modal.addEventListener('click', function(e) { if (e.target === modal) modal.style.display = 'none'; });
+  document.querySelectorAll('[data-talox-mail-trigger]').forEach(function(el) {
+    el.addEventListener('click', function(e) {
+      e.preventDefault();
+      abrirModalTalox(el.getAttribute('data-talox-mail-trigger') || 'general');
+    });
+  });
+})();
+</script><!-- FIN JS CORREO TALOX -->
 </body>
 </html>
