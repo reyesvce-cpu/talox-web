@@ -1116,7 +1116,7 @@
                         </li>
                         <!-- LINK FOOTER CORREO TALOX --><li>
                             <a href="#contacto-correo-talox" data-talox-mail-trigger="general">
-                                <i class="fa-solid fa-envelope" style="color:#38bdf8;margin-right:6px;"></i> Correo Corporativo (talostecno@gmail.com)
+                                <i class="fa-solid fa-envelope" style="color:#38bdf8;margin-right:6px;"></i> Correo Corporativo (comercial@taloxtechnology.com)
                             </a>
                         </li>
                     </ul>
@@ -1272,7 +1272,7 @@
             </div>
             <div style="padding:20px;">
                 <p style="font-size:12px;color:#475569;line-height:1.5;margin:0 0 14px 0;">
-                    Envíe su solicitud directamente a <strong>talostecno@gmail.com</strong> usando la opción que prefiera:
+                    Envíe su solicitud directamente a <strong>comercial@taloxtechnology.com</strong> usando la opción que prefiera:
                 </p>
                 <div style="font-size:10.5px;font-weight:800;color:#64748b;text-transform:uppercase;letter-spacing:0.8px;margin-bottom:8px;">Seleccione su proveedor de correo (editable):</div>
                 <div style="display:flex;flex-direction:column;gap:8px;">
@@ -1301,7 +1301,7 @@
 <script>
 (function() {
   const modal = document.getElementById('taloxWebMailModal');
-  const DESTINO = 'talostecno@gmail.com';
+  const DESTINO = 'comercial@taloxtechnology.com';
   if (!modal) return;
 
   function abrirModalTalox(tipo) {
@@ -1350,5 +1350,37 @@
   });
 })();
 </script><!-- FIN JS CORREO TALOX -->
+
+<!-- TALOX WHATSAPP ENTERPRISE HELPER (INICIO) -->
+<script>
+(function(){
+  if (window.taloxBuildWhatsAppTicket) return;
+  window.taloxBuildWhatsAppTicket = function(opts){
+    var portal = opts.portal || "TALOX Technology";
+    var dominio = opts.dominio || window.location.host || "taloxtechnology.com";
+    var ref = opts.ref || ("TLX-WEB-" + new Date().toISOString().slice(0,10).replace(/-/g,""));
+    var lineas = [
+      "*SOLICITUD EJECUTIVA · " + portal.toUpperCase() + "*",
+      "*Ticket CRM:* " + ref,
+      "────────────────────",
+      "• *Ejecutivo:* " + (opts.nombre || "No especificado"),
+      "• *Cargo:* " + (opts.cargo || "No especificado"),
+      "• *Empresa:* " + (opts.empresa || "No especificada"),
+      "• *Correo:* " + (opts.correo || "No suministrado"),
+      "• *Interés:* " + (opts.interes || portal),
+      "• *Requerimiento:* " + (opts.mensaje || "Solicito demostración ejecutiva y cotización formal."),
+      "────────────────────",
+      "_Enviado desde " + dominio + "_"
+    ];
+    return lineas.join("\n");
+  };
+  window.taloxOpenWhatsAppExecutive = function(numero, opts){
+    var msg = window.taloxBuildWhatsAppTicket(opts || {});
+    window.open("https://wa.me/" + numero + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
+  };
+})();
+</script>
+<!-- TALOX WHATSAPP ENTERPRISE HELPER (FIN) -->
+
 </body>
 </html>
